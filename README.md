@@ -1,28 +1,17 @@
 # Libras nas Comunidades – UFAL
 
-Sistema web (CMS) do projeto de extensão **Libras nas Comunidades**, vinculado à Universidade Federal de Alagoas (UFAL), Faculdade de Letras (FALE) e Pró-Reitoria de Extensão e Cultura (PROEXC).
+Site público estático reconstruído do projeto de extensão **Libras nas Comunidades**, vinculado à **Universidade Federal de Alagoas (UFAL)**, **Faculdade de Letras (FALE)** e **Pró-Reitoria de Extensão e Cultura (PROEXC)** (`Código da Ação: CR096-2026` · `RESOLUÇÃO N° 126/2026-CONSUNI/UFAL`).
 
-## 🌐 Sobre o Projeto
-O site tem como objetivo difundir a Língua Brasileira de Sinais (Libras), promover a acessibilidade e gerenciar as inscrições, aulas e cronogramas das turmas do curso.
+## Principais Mudanças da Reconstrução
+- Remoção completa do sistema administrativo (`admin.html`, `admin.js`, `firebase-config.js`) e de referências a painéis administrativos.
+- Preservação do conteúdo público, páginas (`index.html`, `pagina.html`, `calendario.html`, `aulas.html`, `inscricoes.html`, `404.html`), arquivos JSON e recursos em `materiais/`.
+- Estrutura moderna e acessível com `assets/css/estilo.css` e `assets/js/site.js`.
 
-## 🏗️ Arquitetura
-O sistema foi construído de forma **100% estática** (via GitHub Pages), utilizando JavaScript puro (Vanilla JS) para consumir bancos de dados em formato JSON.
-O gerenciamento de conteúdo (CMS) é feito pelo arquivo `admin.html`, que se comunica com a API do GitHub para atualizar os arquivos, e com o Google Apps Script para ler a lista de alunos (Google Drive).
+## Como Executar Localmente no Windows
+1. Extraia `libras-nas-comunidades-ufal-final.zip` em uma pasta no computador.
+2. Dê duplo clique em **`START-WEBSITE.bat`** para iniciar um servidor local (`python`, `py` ou `npx serve`) e abrir o navegador em `http://localhost:8000/index.html` (ou `3000` via `npx`).
+3. Alternativamente, execute `python -m http.server 8000` na pasta e acesse `http://localhost:8000`.
 
-### Arquivos Principais:
-- `index.html`: Página inicial.
-- `pagina.html`: Renderizador de textos (Sobre, Curso, Equipe).
-- `calendario.html`: Cronograma de aulas.
-- `aulas.html`: Mural de vídeos e PDFs.
-- `inscricoes.html`: Status das turmas e links de inscrição.
-- `admin.html`: Painel de Controle (Secretaria Digital).
-- `estilo.css`: Design System global.
-- `*.json`: Bancos de dados do sistema.
-
-## 🔐 Segurança e Privacidade
-- O painel administrativo é bloqueado para motores de busca (`robots.txt`).
-- Os dados dos alunos **não** são salvos no GitHub (LGPD). Eles ficam armazenados com segurança no Google Drive e são lidos em tempo real pelo painel.
-- O Token de acesso ao GitHub é armazenado apenas na memória temporária do navegador do administrador.
-
-## 👨‍💻 Desenvolvedor
-Desenvolvido por **Adeilton Olimpio**.
+## Como Publicar no GitHub Pages no Futuro
+1. Envie os arquivos da pasta do projeto para a branch principal (por exemplo, `main`) de um repositório no GitHub, mantendo `index.html` na raiz.
+2. Em **Settings > Pages**, escolha **Deploy from a branch**, selecione `main` e `/ (root)` e salve.

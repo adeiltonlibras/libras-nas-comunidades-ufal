@@ -3,108 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Calendário Acadêmico — Libras nas Comunidades | UFAL</title>
+  <meta name="description" content="Cronograma oficial e calendário do curso Libras Básico I – UFAL.">
+  <meta name="theme-color" content="#0F2B4C">
+  <title>Cronograma e Calendário — Libras nas Comunidades | UFAL</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="estilo.css">
-  <style>
-    .calendar-section { padding: 40px 0 80px; background: var(--cor-fundo); }
-    .calendar-controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
-    .calendar-controls h2 { font-family: var(--cor-primaria); font-size: 1.5rem; color: var(--cor-primaria); margin: 0; text-transform: capitalize; }
-
-    .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; background: var(--cor-superficie); padding: 24px; border-radius: var(--borda-raio); border: 1px solid var(--cor-borda); box-shadow: var(--sombra-leve); }
-    .day-name { text-align: center; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; color: var(--cor-texto-leve); letter-spacing: 1px; padding-bottom: 12px; border-bottom: 2px solid var(--cor-borda); margin-bottom: 8px; }
-    .day-cell { min-height: 110px; border: 1px solid var(--cor-borda); border-radius: 6px; padding: 8px; background: #FCFDFE; display: flex; flex-direction: column; gap: 4px; }
-    .day-cell.empty { background: var(--cor-fundo); border-color: transparent; }
-    .day-number { font-weight: 700; color: var(--cor-texto-leve); font-size: 0.9rem; align-self: flex-end; }
-    .day-cell.today { border-color: var(--cor-destaque); background: #FFFDF5; }
-    .day-cell.today .day-number { color: #fff; background: var(--cor-primaria); border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; }
-
-    .event-badge { font-size: 0.7rem; font-weight: 600; padding: 4px 6px; border-radius: 4px; border-left: 3px solid; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .ev-presencial { background: #DCFCE7; color: #166534; border-color: #166534; }
-    .ev-sincrona { background: #DBEAFE; color: #1E40AF; border-color: #1E40AF; }
-    .ev-assincrona { background: #F1F5F9; color: #475569; border-color: #475569; }
-    .ev-cancelada { background: #FEE2E2; color: #991B1B; border-color: #991B1B; text-decoration: line-through; }
-    .ev-reagendada { background: #FEF3C7; color: #92400E; border-color: #92400E; }
-
-    .calendar-legend { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 24px; padding: 16px 24px; background: var(--cor-superficie); border: 1px solid var(--cor-borda); border-radius: var(--borda-raio); }
-    .legend-item { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--cor-texto-leve); font-weight: 500; }
-    .legend-dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid; }
-
-    /* ===== MATERIAIS / PDF ===== */
-    .materiais-section { padding: 0 0 80px; background: var(--cor-fundo); }
-    .materiais-card {
-      background: var(--cor-superficie);
-      border: 1px solid var(--cor-borda);
-      border-radius: var(--borda-raio);
-      box-shadow: var(--sombra-leve);
-      padding: 32px;
-    }
-    .materiais-card h2 {
-      font-family: 'Playfair Display', serif;
-      color: var(--cor-primaria);
-      margin: 0 0 8px;
-      font-size: 1.6rem;
-    }
-    .materiais-desc { color: var(--cor-texto-leve); margin: 0 0 20px; }
-    .materiais-acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
-    .btn-material {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 22px;
-      border-radius: 8px;
-      background: var(--cor-primaria, #0057b8);
-      color: #fff;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.95rem;
-      transition: background 0.2s, transform 0.1s;
-      border: 2px solid var(--cor-primaria, #0057b8);
-    }
-    .btn-material:hover { background: #003f85; border-color: #003f85; }
-    .btn-material:active { transform: scale(0.98); }
-    .btn-material.btn-secundario {
-      background: transparent;
-      color: var(--cor-primaria, #0057b8);
-    }
-    .btn-material.btn-secundario:hover { background: #eaf2fb; }
-    .pdf-container {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 18px;
-      margin-top: 12px;
-    }
-    .pdf-pagina {
-      width: 100%;
-      max-width: 900px;
-      height: auto;
-      border: 1px solid var(--cor-borda);
-      border-radius: 8px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
-      background: #fff;
-      display: block;
-    }
-    .pdf-carregando, .pdf-erro {
-      text-align: center;
-      color: var(--cor-texto-leve);
-      padding: 30px;
-      font-size: 0.95rem;
-    }
-    .pdf-erro a { color: var(--cor-primaria, #0057b8); font-weight: 600; }
-
-    @media (max-width: 760px) {
-      .calendar-grid { gap: 4px; padding: 12px; }
-      .day-cell { min-height: 80px; padding: 4px; }
-      .event-badge { font-size: 0.6rem; padding: 2px; }
-      .day-name { font-size: 0.65rem; }
-      .materiais-card { padding: 20px; }
-      .materiais-card h2 { font-size: 1.3rem; }
-      .btn-material { padding: 10px 16px; font-size: 0.85rem; }
-    }
-  </style>
+  <link rel="stylesheet" href="assets/css/estilo.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Pular para o conteúdo principal</a>
@@ -125,211 +30,125 @@
       </nav>
     </div>
   </header>
-
   <main id="main">
-    <section class="hero" style="padding-top: 60px; padding-bottom: 40px;">
-      <div class="hero-content home-wrap">
-        <h1>Calendário Acadêmico</h1>
-        <p>Acompanhe as datas das nossas aulas e atividades.</p>
+    <section class="hero"><div class="home-wrap"><span class="hero-eyebrow">Acompanhamento Acadêmico</span><h1>Cronograma e Calendário</h1><p>Acompanhe os encontros do curso e consulte o cronograma oficial em PDF.</p></div></section>
+    <section class="home-section"><div class="home-wrap">
+      <div class="calendar-controls">
+        <button type="button" class="btn btn-outline" id="btnPrevMonth">Mês anterior</button>
+        <h2 class="calendar-title" id="currentMonthYear">Carregando...</h2>
+        <button type="button" class="btn btn-outline" id="btnNextMonth">Próximo mês</button>
       </div>
-    </section>
-
-    <!-- ===== CALENDÁRIO ===== -->
-    <section class="calendar-section">
-      <div class="home-wrap">
-        <div class="calendar-controls">
-          <button class="btn btn-outline" id="btn-prev">&larr; Anterior</button>
-          <h2 id="month-display">Carregando...</h2>
-          <button class="btn btn-outline" id="btn-next">Próximo &rarr;</button>
-        </div>
-        <div class="calendar-grid" id="calendar-body"></div>
-        <div class="calendar-legend">
-          <div class="legend-item"><span class="legend-dot ev-presencial"></span> Presencial</div>
-          <div class="legend-item"><span class="legend-dot ev-sincrona"></span> Síncrona</div>
-          <div class="legend-item"><span class="legend-dot ev-assincrona"></span> Assíncrona</div>
-          <div class="legend-item"><span class="legend-dot ev-cancelada"></span> Cancelada</div>
-          <div class="legend-item"><span class="legend-dot ev-reagendada"></span> Reagendada</div>
-        </div>
+      <div class="calendar-grid" id="calendarGrid" role="region" aria-label="Calendário mensal de aulas"></div>
+      <div class="calendar-legend" aria-label="Legenda dos tipos de encontro">
+        <div class="legend-item"><span class="legend-dot" style="background:#DCFCE7;border-color:#166534;"></span> Presencial</div>
+        <div class="legend-item"><span class="legend-dot" style="background:#DBEAFE;border-color:#1E40AF;"></span> Síncrona</div>
+        <div class="legend-item"><span class="legend-dot" style="background:#F1F5F9;border-color:#475569;"></span> Assíncrona</div>
+        <div class="legend-item"><span class="legend-dot" style="background:#FEE2E2;border-color:#991B1B;"></span> Cancelada</div>
+        <div class="legend-item"><span class="legend-dot" style="background:#FEF3C7;border-color:#92400E;"></span> Reagendada</div>
       </div>
-    </section>
-
-    <!-- ===== MATERIAIS (PDF) ===== -->
-    <section class="materiais-section" id="materiais">
-      <div class="home-wrap">
-        <div class="materiais-card">
-          <h2>📚 Materiais</h2>
-          <p class="materiais-desc">Cronograma completo do curso em PDF.</p>
-
-          <div class="materiais-acoes">
-            <!-- ⚠️ AJUSTE O NOME DO ARQUIVO ABAIXO SE NECESSÁRIO -->
-            <a href="materiais/cronograma.pdf"
-               download
-               class="btn-material">
-              ⬇️ Baixar Cronograma (PDF)
-            </a>
-            <a href="materiais/cronograma.pdf"
-               target="_blank"
-               rel="noopener"
-               class="btn-material btn-secundario">
-              🔗 Abrir em nova aba
-            </a>
-          </div>
-
-          <div id="pdf-cronograma" class="pdf-container">
-            <p class="pdf-carregando">⏳ Carregando cronograma…</p>
-          </div>
-        </div>
+    </div></section>
+    <section class="home-section alt-surface"><div class="home-wrap"><div class="materiais-card">
+      <h2>Cronograma oficial do curso</h2>
+      <p class="materiais-desc">Visualize o documento completo na página ou abra/baixe o arquivo PDF.</p>
+      <div class="materiais-acoes">
+        <a id="abrirPdfExterno" href="materiais/Cronograma%20.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primario">Abrir PDF em nova aba</a>
+        <a id="baixarPdfDireto" href="materiais/Cronograma%20.pdf" download="Cronograma_Libras_Basico_I.pdf" class="btn btn-outline">Baixar PDF</a>
       </div>
-    </section>
+      <div id="pdfViewerContainer" class="pdf-container" aria-label="Páginas do cronograma em PDF"><p class="pdf-carregando">Carregando páginas do cronograma...</p></div>
+    </div></div></section>
   </main>
-
   <footer class="footer">
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <h4>Libras nas Comunidades – UFAL</h4>
-        <p>Conhecimento, comunicação e inclusão. Uma iniciativa voltada à difusão da Libras, à valorização da comunidade surda e à promoção da acessibilidade.</p>
+    <div class="home-wrap">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <h4>Libras nas Comunidades – UFAL</h4>
+          <p>Projeto de extensão universitária vinculado à Universidade Federal de Alagoas (UFAL), Faculdade de Letras (FALE) e Pró-Reitoria de Extensão e Cultura (PROEXC).</p>
+        </div>
+        <nav class="footer-links" aria-label="Links institucionais">
+          <a href="index.html">Início</a>
+          <a href="pagina.html?slug=sobre">O Projeto</a>
+          <a href="pagina.html?slug=curso">O Curso</a>
+          <a href="pagina.html?slug=equipe">Equipe</a>
+          <a href="CREDITOS.md">Créditos</a>
+          <a href="LICENSE">Licença</a>
+        </nav>
       </div>
-    </div>
-    <div class="footer-bottom">
-      <p>Desenvolvimento do site: <strong>Adeilton Olimpio</strong></p>
+      <div class="footer-bottom">
+        <p>Ação de Extensão: <strong>CR096-2026</strong> · Resolução nº 126/2026-CONSUNI/UFAL · Maceió – AL</p>
+        <p>Desenvolvimento: <strong>Adeilton Wachill dos Santos Olimpio</strong></p>
+      </div>
     </div>
   </footer>
-
-  <!-- ===== PDF.js (Mozilla) ===== -->
+  <script src="assets/js/site.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script>
-    if (window.pdfjsLib) {
-      pdfjsLib.GlobalWorkerOptions.workerSrc =
-        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-    }
-  </script>
-
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      /* ---------- NAV ---------- */
-      const navToggle = document.getElementById('navToggle');
-      const navMenu = document.getElementById('navMenu');
-      navToggle.addEventListener('click', () => {
-        const expanded = navToggle.getAttribute('aria-expanded') === 'true';
-        navToggle.setAttribute('aria-expanded', String(!expanded));
-        navMenu.classList.toggle('active', !expanded);
-      });
-
-      fetch('dados.json').then(r => r.json()).then(data => {
-        if (data && data.paginas) {
-          const fragment = document.createDocumentFragment();
-          data.paginas
-            .filter(p => p.publicada !== false && p.titulo)
-            .sort((a, b) => (a.ordem || 0) - (b.ordem || 0))
-            .forEach(p => {
-              let href = p.tipo === 'index' ? 'index.html'
-                : p.tipo === 'calendario' ? 'calendario.html'
-                : p.tipo === 'externo' ? p.arquivo
-                : `pagina.html?slug=${p.slug}`;
-              const link = document.createElement('a');
-              link.href = href;
-              link.textContent = p.titulo;
-              if (window.location.pathname.endsWith(href)) link.setAttribute('aria-current', 'page');
-              fragment.appendChild(link);
-            });
-          navMenu.replaceChildren(fragment);
-        }
-      }).catch(console.warn);
-
-      /* ---------- CALENDÁRIO ---------- */
-      let currentDate = new Date();
-      let eventsData = [];
-      const monthNames = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
-      const dayNames = ["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
-
-      fetch('dados.json?t=' + Date.now())
-        .then(res => res.json())
-        .then(D => {
-          eventsData = D.calendario?.eventos || [];
-          renderCalendar();
-        });
-
-      function renderCalendar() {
-        const year = currentDate.getFullYear();
-        const month = currentDate.getMonth();
-        document.getElementById('month-display').textContent = `${monthNames[month]} ${year}`;
-        const firstDay = new Date(year, month, 1).getDay();
-        const daysInMonth = new Date(year, month + 1, 0).getDate();
-        let html = dayNames.map(d => `<div class="day-name">${d}</div>`).join('');
-        for (let i = 0; i < firstDay; i++) html += `<div class="day-cell empty"></div>`;
-        const today = new Date();
-        for (let day = 1; day <= daysInMonth; day++) {
-          const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-          const isToday = day === today.getDate() && month === today.getMonth() && year === today.getFullYear();
-          const dayEvents = eventsData.filter(e => e.data === dateStr);
-          const eventsHtml = dayEvents.map(e => {
-            let css = 'ev-presencial';
-            if (e.tipo === 'online' || e.tipo === 'sincrona') css = 'ev-sincrona';
-            else if (e.tipo === 'assincrona') css = 'ev-assincrona';
-            else if (e.tipo === 'cancelada') css = 'ev-cancelada';
-            else if (e.tipo === 'reagendada') css = 'ev-reagendada';
-            return `<div class="event-badge ${css}" title="${e.titulo}">${e.titulo}</div>`;
-          }).join('');
-          html += `<div class="day-cell ${isToday ? 'today' : ''}"><div class="day-number">${day}</div>${eventsHtml}</div>`;
-        }
-        document.getElementById('calendar-body').innerHTML = html;
+    document.addEventListener("DOMContentLoaded", function () {
+      var eventos = [];
+      var dataAtual = new Date();
+      var mesExibido = dataAtual.getMonth();
+      var anoExibido = dataAtual.getFullYear();
+      var diasSemana = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+      var meses = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+      function formatarData(a, m, d) { return a + "-" + String(m + 1).padStart(2, "0") + "-" + String(d).padStart(2, "0"); }
+      function classeEvento(tipo) {
+        var t = (tipo || "").toLowerCase();
+        if (t.indexOf("cancel") !== -1) return "ev-cancelada";
+        if (t.indexOf("reagend") !== -1) return "ev-reagendada";
+        if (t.indexOf("assínc") !== -1 || t.indexOf("assinc") !== -1) return "ev-assincrona";
+        if (t.indexOf("sínc") !== -1 || t.indexOf("sinc") !== -1) return "ev-sincrona";
+        return "ev-presencial";
       }
-
-      document.getElementById('btn-prev').onclick = () => {
-        currentDate.setMonth(currentDate.getMonth() - 1);
-        renderCalendar();
-      };
-      document.getElementById('btn-next').onclick = () => {
-        currentDate.setMonth(currentDate.getMonth() + 1);
-        renderCalendar();
-      };
-
-      /* ---------- PDF.js: RENDERIZAR CRONOGRAMA ---------- */
-      (async () => {
-        const container = document.getElementById('pdf-cronograma');
-        if (!container) return;
-
-        // ⚠️ AJUSTE AQUI o nome/caminho exato do arquivo dentro de materiais/
-        const PDF_URL = 'materiais/cronograma.pdf';
-
-        if (!window.pdfjsLib) {
-          container.innerHTML = `
-            <p class="pdf-erro">
-              Não foi possível carregar o visualizador.
-              <a href="${PDF_URL}" target="_blank" rel="noopener">Abrir PDF em nova aba</a>.
-            </p>`;
-          return;
+      function renderCalendario() {
+        var grid = document.getElementById("calendarGrid");
+        document.getElementById("currentMonthYear").textContent = meses[mesExibido] + " de " + anoExibido;
+        grid.innerHTML = "";
+        diasSemana.forEach(function (d) { var h = document.createElement("div"); h.className = "day-name"; h.textContent = d; grid.appendChild(h); });
+        var primeiroDia = new Date(anoExibido, mesExibido, 1).getDay();
+        var totalDias = new Date(anoExibido, mesExibido + 1, 0).getDate();
+        for (var e = 0; e < primeiroDia; e++) { var emp = document.createElement("div"); emp.className = "day-cell empty"; grid.appendChild(emp); }
+        for (var dia = 1; dia <= totalDias; dia++) {
+          var iso = formatarData(anoExibido, mesExibido, dia);
+          var cell = document.createElement("div");
+          cell.className = "day-cell";
+          if (dia === dataAtual.getDate() && mesExibido === dataAtual.getMonth() && anoExibido === dataAtual.getFullYear()) cell.classList.add("today");
+          var num = document.createElement("div"); num.className = "day-number"; num.textContent = dia; cell.appendChild(num);
+          eventos.filter(function (ev) { return ev.data === iso; }).forEach(function (ev) {
+            var b = document.createElement("div"); b.className = "event-badge " + classeEvento(ev.tipo); b.textContent = (ev.tipo || "") + ": " + (ev.titulo || ""); b.title = b.textContent; cell.appendChild(b);
+          });
+          grid.appendChild(cell);
         }
-
-        try {
-          const pdf = await pdfjsLib.getDocument(PDF_URL).promise;
-          container.innerHTML = '';
-
-          for (let i = 1; i <= pdf.numPages; i++) {
-            const page = await pdf.getPage(i);
-            const viewport = page.getViewport({ scale: 1.6 });
-
-            const canvas = document.createElement('canvas');
-            canvas.className = 'pdf-pagina';
-            canvas.width = viewport.width;
-            canvas.height = viewport.height;
-
-            container.appendChild(canvas);
-
-            await page.render({
-              canvasContext: canvas.getContext('2d'),
-              viewport
-            }).promise;
+      }
+      function renderizarPdf(url) {
+        var container = document.getElementById("pdfViewerContainer");
+        if (!window.pdfjsLib) { container.innerHTML = "<p class=\"pdf-erro\">Visualizador PDF indisponível offline. Use os botões acima para abrir ou baixar o PDF.</p>"; return; }
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+        window.pdfjsLib.getDocument(url).promise.then(function (pdf) {
+          container.innerHTML = "";
+          for (var p = 1; p <= pdf.numPages; p++) {
+            (function (num) {
+              pdf.getPage(num).then(function (page) {
+                var vp = page.getViewport({ scale: 1.5 });
+                var canvas = document.createElement("canvas"); canvas.className = "pdf-pagina";
+                var ctx = canvas.getContext("2d"); canvas.height = vp.height; canvas.width = vp.width;
+                page.render({ canvasContext: ctx, viewport: vp }); container.appendChild(canvas);
+              });
+            })(p);
           }
-        } catch (err) {
-          console.error('Erro ao carregar PDF:', err);
-          container.innerHTML = `
-            <p class="pdf-erro">
-              Não foi possível exibir o PDF aqui.
-              <a href="${PDF_URL}" target="_blank" rel="noopener">Clique para abrir em nova aba</a>.
-            </p>`;
-        }
-      })();
+        }).catch(function () {
+          container.innerHTML = "<p class=\"pdf-erro\">Não foi possível renderizar o PDF localmente. Use os botões para abrir ou baixar o arquivo.</p>";
+        });
+      }
+      document.getElementById("btnPrevMonth").addEventListener("click", function () { mesExibido--; if (mesExibido < 0) { mesExibido = 11; anoExibido--; } renderCalendario(); });
+      document.getElementById("btnNextMonth").addEventListener("click", function () { mesExibido++; if (mesExibido > 11) { mesExibido = 0; anoExibido++; } renderCalendario(); });
+      fetch("dados.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+        if (d && Array.isArray(d.eventos)) eventos = d.eventos;
+        renderCalendario();
+        var pdfUrl = (d && d.cronograma && d.cronograma.pdfUrl) ? d.cronograma.pdfUrl : "materiais/Cronograma .pdf";
+        var encoded = encodeURI(pdfUrl);
+        document.getElementById("abrirPdfExterno").href = encoded;
+        document.getElementById("baixarPdfDireto").href = encoded;
+        renderizarPdf(encoded);
+      }).catch(function () { renderCalendario(); renderizarPdf("materiais/Cronograma%20.pdf"); });
     });
   </script>
 </body>

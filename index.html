@@ -4,177 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Libras nas Comunidades – UFAL: difusão da Língua Brasileira de Sinais, inclusão e acessibilidade na comunidade.">
-  <meta name="theme-color" content="#102a43">
+  <meta name="theme-color" content="#0F2B4C">
   <title>Início — Libras nas Comunidades | UFAL</title>
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="estilo.css">
-
-  <style>
-    /* Estilos específicos da página inicial */
-    .home-wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
-    .hero { text-align: left; padding-top: 60px; padding-bottom: 60px;}
-    .hero-content { max-width: 1120px; margin-inline: auto; }
-    .hero-content h1 { max-width: 780px; }
-    .hero-content p { max-width: 720px; }
-
-    .home-section { padding: clamp(48px, 7vw, 88px) 0; }
-    .home-section:nth-of-type(even) {
-      background: var(--cor-superficie);
-      border-top: 1px solid var(--cor-borda);
-      border-bottom: 1px solid var(--cor-borda);
-    }
-    .section-heading { max-width: 760px; margin-bottom: 28px; }
-    .section-heading .eyebrow {
-      display: inline-block;
-      margin-bottom: 12px;
-      color: var(--cor-destaque);
-      font-size: .78rem;
-      font-weight: 700;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-    }
-    .section-heading h2 {
-      margin: 0 0 16px;
-      color: var(--cor-primaria);
-      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
-      line-height: 1.2;
-      text-align: left;
-    }
-    .section-heading p,
-    .text-column p {
-      max-width: 820px;
-      margin: 0 0 18px;
-      color: var(--cor-texto);
-      font-size: 1.05rem;
-      line-height: 1.85;
-      text-align: left;
-    }
-    .text-column p:last-child { margin-bottom: 0; }
-
-    .intro-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(240px, .9fr);
-      gap: clamp(28px, 5vw, 64px);
-      align-items: start;
-    }
-    .intro-aside {
-      padding: 26px;
-      border-left: 4px solid var(--cor-destaque);
-      background: var(--cor-superficie);
-      border-radius: 0 var(--borda-raio) var(--borda-raio) 0;
-    }
-    .intro-aside h3 { margin: 0 0 12px; color: var(--cor-primaria); font-size: 1.15rem; }
-    .intro-aside p { margin: 0; line-height: 1.75; color: var(--cor-texto); }
-
-    .trajectory-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(300px, .95fr);
-      gap: clamp(28px, 5vw, 64px);
-      align-items: center;
-    }
-    .trajectory-copy { min-width: 0; }
-    .trajetoria-figura { margin: 0; }
-    .trajetoria-img {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 16 / 10;
-      object-fit: cover;
-      border-radius: var(--borda-raio);
-      box-shadow: var(--sombra-leve);
-    }
-    .trajetoria-figura figcaption {
-      margin-top: 12px;
-      color: var(--cor-texto-leve);
-      font-size: .85rem;
-      line-height: 1.6;
-      text-align: left;
-    }
-    .section-actions { margin-top: 24px; }
-
-    .course-section { background: var(--cor-fundo); }
-    .course-layout {
-      display: grid;
-      grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
-      gap: clamp(28px, 5vw, 64px);
-      align-items: start;
-    }
-    .course-intro { max-width: 440px; }
-    .course-intro h2 {
-      margin: 10px 0 16px;
-      color: var(--cor-primaria);
-      font-size: clamp(2rem, 3.5vw, 2.7rem);
-      line-height: 1.15;
-    }
-    .course-intro p { line-height: 1.8; color: var(--cor-texto); }
-    .course-label {
-      display: inline-block;
-      color: var(--cor-destaque);
-      font-size: .78rem;
-      font-weight: 700;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-    }
-    .nova-edicao-card {
-      padding: clamp(24px, 4vw, 40px);
-      background: var(--cor-superficie);
-      border: 1px solid var(--cor-borda);
-      border-top: 4px solid var(--cor-destaque);
-      border-radius: var(--borda-raio);
-      box-shadow: var(--sombra-leve);
-    }
-    .nova-edicao-card h3 { margin: 0 0 24px; color: var(--cor-primaria); font-size: 1.3rem; }
-    .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 28px; }
-    .info-item { min-width: 0; padding-bottom: 14px; border-bottom: 1px solid var(--cor-borda); }
-    .info-item strong {
-      display: block;
-      margin-bottom: 7px;
-      color: var(--cor-texto-leve);
-      font-size: .72rem;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-    }
-    .info-item span { display: block; color: var(--cor-primaria); font-size: 1rem; font-weight: 600; line-height: 1.55; overflow-wrap: anywhere; }
-    .course-actions { margin-top: 28px; }
-
-    .commitment { padding: 36px 0; background: var(--cor-primaria); color: #fff; }
-    .commitment-inner { display: flex; justify-content: space-between; align-items: center; gap: 28px; }
-    .commitment h2 { margin: 0 0 8px; color: #fff; font-size: clamp(1.4rem, 2.5vw, 1.9rem); }
-    .commitment p { max-width: 700px; margin: 0; line-height: 1.75; color: #f0f5f9; }
-
-    .footer-brand p { max-width: 720px; line-height: 1.75; }
-
-    @media (max-width: 760px) {
-      .home-wrap { width: min(100% - 36px, 640px); }
-      .intro-layout, .trajectory-layout, .course-layout { grid-template-columns: 1fr; }
-      .intro-aside { margin-top: 4px; }
-      .trajectory-layout { align-items: start; }
-      .course-intro { max-width: none; }
-      .commitment-inner { display: block; }
-    }
-    @media (max-width: 520px) {
-      .info-grid { grid-template-columns: 1fr; gap: 16px; }
-      .home-wrap { width: calc(100% - 32px); }
-      .hero-actions { align-items: stretch; }
-      .hero-actions .btn { width: 100%; text-align: center; }
-    }
-  </style>
+  <link rel="stylesheet" href="assets/css/estilo.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Pular para o conteúdo principal</a>
-
   <header class="header">
     <div class="header-inner">
       <a href="index.html" class="brand" aria-label="Libras nas Comunidades — página inicial">
         <span class="brand-name">Libras nas Comunidades</span>
         <span class="brand-tag">UFAL</span>
       </a>
-
       <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="Abrir menu de navegação">Menu</button>
-
       <nav class="nav-menu" id="navMenu" aria-label="Navegação principal">
         <a href="index.html" aria-current="page">Início</a>
         <a href="pagina.html?slug=sobre">O Projeto</a>
@@ -185,74 +30,52 @@
       </nav>
     </div>
   </header>
-
   <main id="main">
     <section class="hero">
-      <div class="hero-content home-wrap">
-        <span class="hero-eyebrow">Língua, inclusão e acessibilidade</span>
+      <div class="home-wrap">
+        <span class="hero-eyebrow">Universidade Federal de Alagoas · Extensão Universitária</span>
         <h1 id="home-titulo">Libras nas Comunidades</h1>
-        <p id="home-subtitulo">
-          Uma iniciativa dedicada à difusão da Língua Brasileira de Sinais, à valorização da comunidade surda e à construção de espaços mais acessíveis.
-        </p>
+        <p id="home-subtitulo">Uma iniciativa dedicada à difusão da Língua Brasileira de Sinais, à valorização da comunidade surda e à construção de espaços mais acessíveis em Maceió – AL.</p>
         <div class="hero-actions">
           <a href="https://gesyslibras.com" target="_blank" rel="noopener noreferrer" class="btn btn-ava">Acessar o Moodle (AVA)</a>
           <a href="inscricoes.html" class="btn btn-primario">Consultar inscrições</a>
+          <a href="calendario.html" class="btn btn-outline">Ver cronograma</a>
         </div>
       </div>
     </section>
-
-    <section class="home-section" aria-labelledby="apresentacao-titulo">
+    <section class="home-section alt-surface" aria-labelledby="apresentacao-titulo">
       <div class="home-wrap intro-layout">
         <div class="text-column">
-          <div class="section-heading">
-            <span class="eyebrow">Sobre a iniciativa</span>
-            <h2 id="apresentacao-titulo">Aprender Libras é construir pontes</h2>
-          </div>
+          <div class="section-heading"><span class="eyebrow">Sobre a iniciativa</span><h2 id="apresentacao-titulo">Aprender Libras é construir pontes</h2></div>
           <p>O projeto <strong>Libras nas Comunidades – UFAL</strong> busca aproximar a Língua Brasileira de Sinais da realidade das comunidades, promovendo oportunidades de aprendizagem e incentivando uma comunicação mais acessível.</p>
-          <p>Conhecer Libras também é reconhecer a língua, a cultura e a identidade das pessoas surdas. A formação contribui para ampliar as possibilidades de interação entre pessoas surdas e ouvintes e para refletir sobre as barreiras que ainda dificultam a participação social.</p>
+          <p>Conhecer Libras também é reconhecer a língua, a cultura e a identidade das pessoas surdas. A formação contribui para ampliar as possibilidades de interação entre pessoas surdas e ouvintes.</p>
         </div>
-        <aside class="intro-aside">
+        <aside class="intro-aside" aria-label="Importância da comunicação em Libras">
           <h3>Por que aprender Libras?</h3>
-          <p>Porque a comunicação acessível favorece a participação, o respeito às diferenças linguísticas e a construção de relações mais inclusivas nos espaços em que vivemos.</p>
+          <p>Porque a comunicação acessível favorece a participação, o respeito às diferenças linguísticas e a construção de relações mais inclusivas.</p>
         </aside>
       </div>
     </section>
-
     <section class="home-section" aria-labelledby="trajetoria-titulo">
       <div class="home-wrap trajectory-layout">
         <div class="trajectory-copy text-column">
-          <div class="section-heading">
-            <span class="eyebrow">Experiência comunitária</span>
-            <h2 id="trajetoria-titulo">Nossa trajetória</h2>
-          </div>
-          <p>Uma das etapas anteriores do projeto foi realizada na comunidade da Assembleia de Deus Gruta Alegre, em Maceió. A iniciativa aproximou os participantes da Língua Brasileira de Sinais e de aspectos relacionados à cultura surda.</p>
-          <p>Essa experiência faz parte da trajetória do projeto e se conecta ao propósito de ampliar a presença da Libras em espaços comunitários.</p>
-          <div class="section-actions">
-            <a href="https://adalagoas.com.br/noticias/capital/2025/09/08/19859-projeto-de-libras-leva-inclusao-e-conhecimento-a-comunidade-da-ad-gruta-alegre" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Ler notícia da edição anterior</a>
-          </div>
+          <div class="section-heading"><span class="eyebrow">Experiência comunitária</span><h2 id="trajetoria-titulo">Nossa trajetória</h2></div>
+          <p>Uma das etapas anteriores do projeto foi realizada na comunidade da Assembleia de Deus Gruta Alegre, em Maceió, aproximando os participantes da Libras e da cultura surda.</p>
+          <div class="section-actions"><a href="https://adalagoas.com.br/noticias/capital/2025/09/08/19859-projeto-de-libras-leva-inclusao-e-conhecimento-a-comunidade-da-ad-gruta-alegre" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Ler notícia da edição anterior</a></div>
         </div>
-
         <figure class="trajetoria-figura">
-          <img
-            src="https://img.dhost.cloud/FNk1FamQ-MW-UBQNT62cducp5uU=/fit-in/1920x1080/https://cdn.adalagoas.com.br/images/d6e66/f8950060c5c56bc558ca202303bb85f6b5f.jpeg"
-            alt="Registro fotográfico da edição anterior do projeto na comunidade da Assembleia de Deus Gruta Alegre."
-            class="trajetoria-img"
-            loading="lazy"
-            decoding="async">
+          <img src="https://img.dhost.cloud/FNk1FamQ-MW-UBQNT62cducp5uU=/fit-in/1920x1080/https://cdn.adalagoas.com.br/images/d6e66/f8950060c5c56bc558ca202303bb85f6b5f.jpeg" alt="Registro fotográfico da edição anterior do projeto na comunidade da Assembleia de Deus Gruta Alegre." class="trajetoria-img" loading="lazy" decoding="async">
           <figcaption>Registro da edição anterior. Foto: divulgação / AD Alagoas.</figcaption>
         </figure>
       </div>
     </section>
-
-    <section class="home-section course-section" aria-labelledby="curso-titulo">
+    <section class="home-section alt-surface" aria-labelledby="curso-titulo">
       <div class="home-wrap course-layout">
-        <div class="course-intro">
-          <span class="course-label">Nova edição</span>
-          <h2 id="curso-titulo">Libras Básico I</h2>
-          <p>A nova edição do curso será realizada presencialmente na Congregação da Assembleia de Deus Benedito Bentes 3, no Conjunto Frei Damião, em Maceió–AL.</p>
-          <p>Consulte as informações da formação e acompanhe a página de inscrições para verificar o status atualizado.</p>
+        <div class="text-column">
+          <div class="section-heading"><span class="eyebrow">Nova edição</span><h2 id="curso-titulo">Libras Básico I</h2></div>
+          <p>A edição do curso é realizada presencialmente na Congregação da Assembleia de Deus Benedito Bentes 3, no Conjunto Frei Damião, em Maceió–AL.</p>
+          <div class="section-actions"><a href="inscricoes.html" class="btn btn-primario">Consultar página de inscrições</a><a href="aulas.html" class="btn btn-outline">Acessar aulas e materiais</a></div>
         </div>
-
         <div class="nova-edicao-card">
           <h3>Informações do curso</h3>
           <div class="info-grid">
@@ -264,88 +87,44 @@
             <div class="info-item"><strong>Coordenação</strong><span>Edineide dos Santos Silva</span></div>
             <div class="info-item" style="grid-column: 1 / -1;"><strong>Local</strong><span>Congregação da Assembleia de Deus Benedito Bentes 3, Conjunto Frei Damião, Maceió–AL</span></div>
           </div>
-          <div class="course-actions">
-            <a href="inscricoes.html" class="btn btn-primario">Consultar página de inscrições</a>
-          </div>
         </div>
       </div>
     </section>
-
     <section class="commitment" aria-labelledby="compromisso-titulo">
-      <div class="home-wrap commitment-inner">
-        <div>
-          <h2 id="compromisso-titulo">Comunicação acessível começa com conhecimento</h2>
-          <p>O projeto valoriza a aprendizagem de Libras, o respeito à comunidade surda e a construção de ambientes em que mais pessoas possam participar e se comunicar.</p>
-        </div>
-      </div>
+      <div class="home-wrap"><h2 id="compromisso-titulo">Comunicação acessível começa com conhecimento</h2><p>O projeto valoriza a aprendizagem de Libras, o respeito à comunidade surda e a construção de ambientes acessíveis.</p></div>
     </section>
   </main>
-
   <footer class="footer">
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <h4>Libras nas Comunidades – UFAL</h4>
-        <p>Conhecimento, comunicação e inclusão. Uma iniciativa voltada à difusão da Libras, à valorização da comunidade surda e à promoção da acessibilidade.</p>
+    <div class="home-wrap">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <h4>Libras nas Comunidades – UFAL</h4>
+          <p>Projeto de extensão universitária vinculado à Universidade Federal de Alagoas (UFAL), Faculdade de Letras (FALE) e Pró-Reitoria de Extensão e Cultura (PROEXC).</p>
+        </div>
+        <nav class="footer-links" aria-label="Links institucionais">
+          <a href="index.html">Início</a>
+          <a href="pagina.html?slug=sobre">O Projeto</a>
+          <a href="pagina.html?slug=curso">O Curso</a>
+          <a href="pagina.html?slug=equipe">Equipe</a>
+          <a href="CREDITOS.md">Créditos</a>
+          <a href="LICENSE">Licença</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>Ação de Extensão: <strong>CR096-2026</strong> · Resolução nº 126/2026-CONSUNI/UFAL · Maceió – AL</p>
+        <p>Desenvolvimento: <strong>Adeilton Wachill dos Santos Olimpio</strong></p>
       </div>
     </div>
-    <div class="footer-bottom">
-      <p>Desenvolvimento do site: <strong>Adeilton Olimpio</strong></p>
-    </div>
   </footer>
-
+  <script src="assets/js/site.js"></script>
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const navToggle = document.getElementById('navToggle');
-      const navMenu = document.getElementById('navMenu');
-      const fallbackLinks = navMenu.innerHTML;
-
-      navToggle.addEventListener('click', () => {
-        const expanded = navToggle.getAttribute('aria-expanded') === 'true';
-        navToggle.setAttribute('aria-expanded', String(!expanded));
-        navToggle.setAttribute('aria-label', expanded ? 'Abrir menu de navegação' : 'Fechar menu de navegação');
-        navMenu.classList.toggle('active', !expanded);
-      });
-
-      fetch('dados.json')
-        .then(response => {
-          if (!response.ok) throw new Error('Não foi possível carregar o menu.');
-          return response.json();
-        })
-        .then(data => {
-          if (!data || !Array.isArray(data.paginas) || data.paginas.length === 0) return;
-
-          const fragment = document.createDocumentFragment();
-          const paginas = data.paginas
-            .filter(pagina => pagina && pagina.publicada !== false && typeof pagina.titulo === 'string')
-            .sort((a, b) => (Number(a.ordem) || 0) - (Number(b.ordem) || 0));
-
-          paginas.forEach(pagina => {
-            let href = '';
-
-            if (pagina.tipo === 'index') href = 'index.html';
-            else if (pagina.tipo === 'calendario') href = 'calendario.html';
-            else if (pagina.tipo === 'externo' && typeof pagina.arquivo === 'string') href = pagina.arquivo;
-            else if (typeof pagina.slug === 'string' && /^[a-zA-Z0-9_-]+$/.test(pagina.slug)) {
-              href = 'pagina.html?slug=' + encodeURIComponent(pagina.slug);
-            }
-
-            if (!href) return;
-
-            const link = document.createElement('a');
-            link.href = href;
-            link.textContent = pagina.titulo;
-            if (pagina.tipo === 'index') link.setAttribute('aria-current', 'page');
-            fragment.appendChild(link);
-          });
-
-          if (fragment.childNodes.length > 0) {
-            navMenu.replaceChildren(fragment);
-          }
-        })
-        .catch(error => {
-          console.warn('O menu padrão foi mantido porque dados.json não pôde ser carregado.', error);
-          navMenu.innerHTML = fallbackLinks;
-        });
+    document.addEventListener("DOMContentLoaded", function () {
+      fetch("dados.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (data) {
+        if (!data || !data.home) return;
+        var t = document.getElementById("home-titulo"); var s = document.getElementById("home-subtitulo");
+        if (t && data.home.heroTitulo) t.innerHTML = String(data.home.heroTitulo).replace(/<br\s*\/?>/gi, "<br>");
+        if (s && data.home.heroSubtitulo) s.textContent = data.home.heroSubtitulo;
+      }).catch(function () {});
     });
   </script>
 </body>
