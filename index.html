@@ -1,131 +1,175 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Libras nas Comunidades – UFAL: difusão da Língua Brasileira de Sinais, inclusão e acessibilidade na comunidade.">
-  <meta name="theme-color" content="#0F2B4C">
-  <title>Início — Libras nas Comunidades | UFAL</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/estilo.css">
+
+  <meta name="theme-color" content="#123B63">
+  <meta name="description" content="Libras nas Comunidades – UFAL. Educação, acessibilidade e difusão da Língua Brasileira de Sinais.">
+
+  <title>Libras nas Comunidades | UFAL</title>
+
+  <style>
+    :root {
+      --azul: #123B63;
+      --azul-claro: #EAF2FA;
+      --branco: #FFFFFF;
+      --texto: #263445;
+      --cinza: #64748B;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--branco);
+      color: var(--texto);
+      line-height: 1.6;
+    }
+
+    .hero {
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      background: var(--azul-claro);
+      padding: 80px 8%;
+    }
+
+    .hero-content {
+      max-width: 850px;
+    }
+
+    .eyebrow {
+      color: var(--azul);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      color: var(--azul);
+      font-size: clamp(42px, 7vw, 76px);
+      line-height: 1.08;
+      margin: 24px 0;
+      letter-spacing: -2px;
+    }
+
+    .hero p {
+      max-width: 650px;
+      color: var(--cinza);
+      font-size: 19px;
+    }
+
+    .hero-button {
+      display: inline-block;
+      margin-top: 32px;
+      padding: 15px 28px;
+      background: var(--azul);
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: .2s;
+    }
+
+    .hero-button:hover {
+      opacity: .85;
+      transform: translateY(-2px);
+    }
+
+    .section {
+      padding: 90px 8%;
+    }
+
+    .section h2 {
+      color: var(--azul);
+      font-size: 36px;
+      margin-bottom: 20px;
+    }
+
+    .section p {
+      max-width: 750px;
+      color: var(--cinza);
+      font-size: 17px;
+    }
+
+    .footer {
+      padding: 30px 8%;
+      background: var(--azul);
+      color: white;
+      font-size: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        min-height: 75vh;
+        padding: 55px 7%;
+      }
+
+      .section {
+        padding: 65px 7%;
+      }
+
+      .section h2 {
+        font-size: 29px;
+      }
+    }
+  </style>
 </head>
+
 <body>
-  <a class="skip-link" href="#main">Pular para o conteúdo principal</a>
-  <header class="header">
-    <div class="header-inner">
-      <a href="index.html" class="brand" aria-label="Libras nas Comunidades — página inicial">
-        <span class="brand-name">Libras nas Comunidades</span>
-        <span class="brand-tag">UFAL</span>
-      </a>
-      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="Abrir menu de navegação">Menu</button>
-      <nav class="nav-menu" id="navMenu" aria-label="Navegação principal">
-        <a href="index.html" aria-current="page">Início</a>
-        <a href="pagina.html?slug=sobre">O Projeto</a>
-        <a href="pagina.html?slug=curso">O Curso</a>
-        <a href="calendario.html">Cronograma</a>
-        <a href="aulas.html">Aulas</a>
-        <a href="inscricoes.html">Inscrições</a>
-      </nav>
-    </div>
-  </header>
-  <main id="main">
+
+  <main>
+
     <section class="hero">
-      <div class="home-wrap">
-        <span class="hero-eyebrow">Universidade Federal de Alagoas · Extensão Universitária</span>
-        <h1 id="home-titulo">Libras nas Comunidades</h1>
-        <p id="home-subtitulo">Uma iniciativa dedicada à difusão da Língua Brasileira de Sinais, à valorização da comunidade surda e à construção de espaços mais acessíveis em Maceió – AL.</p>
-        <div class="hero-actions">
-          <a href="https://gesyslibras.com" target="_blank" rel="noopener noreferrer" class="btn btn-ava">Acessar o Moodle (AVA)</a>
-          <a href="inscricoes.html" class="btn btn-primario">Consultar inscrições</a>
-          <a href="calendario.html" class="btn btn-outline">Ver cronograma</a>
-        </div>
+      <div class="hero-content">
+
+        <span class="eyebrow">
+          Universidade Federal de Alagoas
+        </span>
+
+        <h1>
+          Libras nas Comunidades
+        </h1>
+
+        <p>
+          Educação, comunicação e acessibilidade.
+          Uma iniciativa de difusão da Língua Brasileira
+          de Sinais e valorização da comunidade surda.
+        </p>
+
+        <a href="https://gesyslibras.com"
+           class="hero-button"
+           target="_blank"
+           rel="noopener noreferrer">
+          Acessar plataforma educacional
+        </a>
+
       </div>
     </section>
-    <section class="home-section alt-surface" aria-labelledby="apresentacao-titulo">
-      <div class="home-wrap intro-layout">
-        <div class="text-column">
-          <div class="section-heading"><span class="eyebrow">Sobre a iniciativa</span><h2 id="apresentacao-titulo">Aprender Libras é construir pontes</h2></div>
-          <p>O projeto <strong>Libras nas Comunidades – UFAL</strong> busca aproximar a Língua Brasileira de Sinais da realidade das comunidades, promovendo oportunidades de aprendizagem e incentivando uma comunicação mais acessível.</p>
-          <p>Conhecer Libras também é reconhecer a língua, a cultura e a identidade das pessoas surdas. A formação contribui para ampliar as possibilidades de interação entre pessoas surdas e ouvintes.</p>
-        </div>
-        <aside class="intro-aside" aria-label="Importância da comunicação em Libras">
-          <h3>Por que aprender Libras?</h3>
-          <p>Porque a comunicação acessível favorece a participação, o respeito às diferenças linguísticas e a construção de relações mais inclusivas.</p>
-        </aside>
-      </div>
+
+    <section class="section">
+      <h2>Uma nova experiência começa aqui.</h2>
+
+      <p>
+        Estamos construindo um novo espaço digital
+        para apresentar nossas ações, cursos,
+        atividades educacionais e iniciativas
+        de promoção da acessibilidade.
+      </p>
     </section>
-    <section class="home-section" aria-labelledby="trajetoria-titulo">
-      <div class="home-wrap trajectory-layout">
-        <div class="trajectory-copy text-column">
-          <div class="section-heading"><span class="eyebrow">Experiência comunitária</span><h2 id="trajetoria-titulo">Nossa trajetória</h2></div>
-          <p>Uma das etapas anteriores do projeto foi realizada na comunidade da Assembleia de Deus Gruta Alegre, em Maceió, aproximando os participantes da Libras e da cultura surda.</p>
-          <div class="section-actions"><a href="https://adalagoas.com.br/noticias/capital/2025/09/08/19859-projeto-de-libras-leva-inclusao-e-conhecimento-a-comunidade-da-ad-gruta-alegre" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Ler notícia da edição anterior</a></div>
-        </div>
-        <figure class="trajetoria-figura">
-          <img src="https://img.dhost.cloud/FNk1FamQ-MW-UBQNT62cducp5uU=/fit-in/1920x1080/https://cdn.adalagoas.com.br/images/d6e66/f8950060c5c56bc558ca202303bb85f6b5f.jpeg" alt="Registro fotográfico da edição anterior do projeto na comunidade da Assembleia de Deus Gruta Alegre." class="trajetoria-img" loading="lazy" decoding="async">
-          <figcaption>Registro da edição anterior. Foto: divulgação / AD Alagoas.</figcaption>
-        </figure>
-      </div>
-    </section>
-    <section class="home-section alt-surface" aria-labelledby="curso-titulo">
-      <div class="home-wrap course-layout">
-        <div class="text-column">
-          <div class="section-heading"><span class="eyebrow">Nova edição</span><h2 id="curso-titulo">Libras Básico I</h2></div>
-          <p>A edição do curso é realizada presencialmente na Congregação da Assembleia de Deus Benedito Bentes 3, no Conjunto Frei Damião, em Maceió–AL.</p>
-          <div class="section-actions"><a href="inscricoes.html" class="btn btn-primario">Consultar página de inscrições</a><a href="aulas.html" class="btn btn-outline">Acessar aulas e materiais</a></div>
-        </div>
-        <div class="nova-edicao-card">
-          <h3>Informações do curso</h3>
-          <div class="info-grid">
-            <div class="info-item"><strong>Modalidade</strong><span>Presencial</span></div>
-            <div class="info-item"><strong>Carga horária</strong><span>40 horas</span></div>
-            <div class="info-item"><strong>Período</strong><span>17/10/2026 a 23/01/2027</span></div>
-            <div class="info-item"><strong>Encontros</strong><span>Sábados, das 15h às 17h</span></div>
-            <div class="info-item"><strong>Professor ministrante</strong><span>Adeilton Wachill</span></div>
-            <div class="info-item"><strong>Coordenação</strong><span>Edineide dos Santos Silva</span></div>
-            <div class="info-item" style="grid-column: 1 / -1;"><strong>Local</strong><span>Congregação da Assembleia de Deus Benedito Bentes 3, Conjunto Frei Damião, Maceió–AL</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section class="commitment" aria-labelledby="compromisso-titulo">
-      <div class="home-wrap"><h2 id="compromisso-titulo">Comunicação acessível começa com conhecimento</h2><p>O projeto valoriza a aprendizagem de Libras, o respeito à comunidade surda e a construção de ambientes acessíveis.</p></div>
-    </section>
+
   </main>
+
   <footer class="footer">
-    <div class="home-wrap">
-      <div class="footer-inner">
-        <div class="footer-brand">
-          <h4>Libras nas Comunidades – UFAL</h4>
-          <p>Projeto de extensão universitária vinculado à Universidade Federal de Alagoas (UFAL), Faculdade de Letras (FALE) e Pró-Reitoria de Extensão e Cultura (PROEXC).</p>
-        </div>
-        <nav class="footer-links" aria-label="Links institucionais">
-          <a href="index.html">Início</a>
-          <a href="pagina.html?slug=sobre">O Projeto</a>
-          <a href="pagina.html?slug=curso">O Curso</a>
-          <a href="pagina.html?slug=equipe">Equipe</a>
-          <a href="CREDITOS.md">Créditos</a>
-          <a href="LICENSE">Licença</a>
-        </nav>
-      </div>
-      <div class="footer-bottom">
-        <p>Ação de Extensão: <strong>CR096-2026</strong> · Resolução nº 126/2026-CONSUNI/UFAL · Maceió – AL</p>
-        <p>Desenvolvimento: <strong>Adeilton Wachill dos Santos Olimpio</strong></p>
-      </div>
-    </div>
+    Libras nas Comunidades – UFAL
   </footer>
-  <script src="assets/js/site.js"></script>
-  <script>
-    document.addEventListener("DOMContentLoaded", function () {
-      fetch("dados.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (data) {
-        if (!data || !data.home) return;
-        var t = document.getElementById("home-titulo"); var s = document.getElementById("home-subtitulo");
-        if (t && data.home.heroTitulo) t.innerHTML = String(data.home.heroTitulo).replace(/<br\s*\/?>/gi, "<br>");
-        if (s && data.home.heroSubtitulo) s.textContent = data.home.heroSubtitulo;
-      }).catch(function () {});
-    });
-  </script>
+
 </body>
 </html>
